@@ -19,6 +19,6 @@
 
 无恶意代码，无广告 SDK，无行为追踪。你可以直接查看 [Android 权限声明](AndroidManifest.xml)、[本地存储与网络限制](MainActivity.java)、[记账逻辑](assets/app.js) 和 [Excel 读写](assets/excel.js)，也可以自己编译。
 
-<br><br>
+<br>
 
 如果你也喜欢这样的极简记账方式，欢迎 **Star**，也欢迎 **Fork**，改成自己用得顺手的样子
