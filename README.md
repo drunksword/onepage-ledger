@@ -1,8 +1,8 @@
 <h1 align="center">一页账本</h1>
-<p align="center"><strong>记一笔咖啡钱，填个名字和金额就够了。</strong></p>
+<p align="center"><strong>记一笔咖啡钱，只填金额就够了。</strong></p>
 <p align="center">仅限 Android 8.0+　·　不联网　·　不登录　·　无广告　·　免费使用</p>
 <p align="center">
-  <a href="download/onepage-ledger-1.1.apk?raw=true"><strong>下载 Android APK · v1.1</strong></a>
+  <a href="download/onepage-ledger-1.2.apk?raw=true"><strong>下载 Android APK · v1.2</strong></a>
   &nbsp; · &nbsp; <a href="docs/guide.md">使用与构建指南</a>
 </p>
 

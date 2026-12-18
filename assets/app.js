@@ -16,6 +16,7 @@ const cover=i=>`<span class="cover" style="--c:${colors[i]}"><i></i></span>`;
 const two=n=>String(n).padStart(2,'0');
 function now(){let d=new Date();return `${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}T${two(d.getHours())}:${two(d.getMinutes())}`}
 const current=()=>now().slice(0,7);
+const entryName=value=>value.trim()||'默认';
 function validDate(s){
  if(!/^[1-9]\d{3}-\d\d-\d\dT\d\d:\d\d$/.test(s))return false;
  let d=new Date(s+'Z');return !isNaN(d)&&d.toISOString().slice(0,16)===s;
@@ -165,9 +166,8 @@ function entry(old){
  if(!B)return;
  let i=old?.i??0;
  function save(){
-  let a=cents($('amt').value.trim()),n=$('ename').value.trim(),d=$('when').value;
+  let a=cents($('amt').value.trim()),n=entryName($('ename').value),d=$('when').value;
   if(!a)return toast('请输入正数金额，整数最多 10 位，小数最多 2 位');
-  if(!n)return toast('请填写名称');
   if(!validDate(d))return toast('请检查日期和时间');
   let e={id:old?.id||id(),a,n,d,i,p:$('entryp').value,r:$('entryr').value};
   if(update({entries:old?B.entries.map(x=>x.id===old.id?e:x):[e,...B.entries]})){
@@ -178,7 +178,7 @@ function entry(old){
  function types(){bind($('types'),tabs(['支出','收入'],i,v=>{i=v;types()}))}
  modal((old?'编辑记录':'记一笔')+' · '+B.name,`<div id="types"></div>
  <input class="amount" id="amt" aria-label="金额" inputmode="decimal" placeholder="¥ 0.00" maxlength="13" value="${old?(old.a/100).toFixed(2):''}">
- <input id="ename" aria-label="名称" placeholder="名称（必填）" maxlength="80" value="${esc(old?.n||'')}">
+ <input id="ename" aria-label="名称" placeholder="名称（选填，留空显示「默认」）" maxlength="80" value="${esc(old?.n||'')}">
  <label>日期和时间<input id="when" type="datetime-local" value="${old?.d||now()}"></label>
  <div class="row">${['p','r'].map(k=>`<div class="grow"><label for="entry${k}">${labels[k]} · 选填</label><div class="row field"><select id="entry${k}">${opts(B[k],old?.[k])}</select>${ico('add',()=>labelForm(k,'',true),'新建'+labels[k])}</div></div>`).join('')}</div>`+
  btn('保存',save,'primary full')+(old?btn('删除记录',()=>ask('删除记录',old.n+'  ¥'+money(old.a),'确认删除',()=>{if(update({entries:B.entries.filter(e=>e.id!==old.id)}))render()},true),'full danger'):''),save);

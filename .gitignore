@@ -19,3 +19,4 @@ ledger.json
 *.idsig
 *.apk
 !download/onepage-ledger-1.1.apk
+!download/onepage-ledger-1.2.apk

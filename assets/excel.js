@@ -93,7 +93,8 @@ function readXlsx(bytes,b){
  const ids=new Set(b.entries.map(e=>e.id)),seen=new Set(b.entries.map(key));
  for(let {values:[time,type,n,amount,project,role,uid],line} of rows){
   let d=excelDate(time),a=cents(amount);
-  if(!validDate(d)||!['收入','支出'].includes(type)||!n||n.length>80||/[\r\n]/.test(n)||!a)
+  n=entryName(n);
+  if(!validDate(d)||!['收入','支出'].includes(type)||n.length>80||/[\r\n]/.test(n)||!a)
    fail('第 '+line+' 行有误，请检查日期时间、收支、名称和正数金额（最多两位小数）');
   if(uid&&!/^[0-9a-f]{32}$/.test(uid))fail('第 '+line+' 行记录编号无效，新记录请留空');
   const e={id:uid||id(),d,i:+(type==='收入'),n,a,p:project,r:role};
